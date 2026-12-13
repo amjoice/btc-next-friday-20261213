@@ -10,8 +10,10 @@ flow-backed rather than pure short covering, which supports a grind
 toward, but not through, the $50,000 level by next Friday.
 """
 
-import os
+from pathlib import Path
 
+# One exact number ($49,750, just under the $50,000 level) and one
+# reason (the ETF flow turn). 147 characters, inside the 160 cap.
 LINE = (
     "Bitcoin $49,750 on Friday Dec 18: spot ETFs just ended a "
     "six-week, $7.8B outflow streak with $571M in, so the bid is "
@@ -20,10 +22,11 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    if not 1 <= len(LINE) <= 160:
+        raise ValueError(f"entry line is {len(LINE)} characters")
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
